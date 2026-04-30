@@ -20,10 +20,6 @@ export default function useChat() {
   const sendDirectMessage = useCallback(async (userText) => {
     const state = useSessionStore.getState();
     const { settings, transcriptChunks, chatMessages } = state;
-    if (!settings.groqApiKey) {
-      state.setError("Paste your Groq API key in Settings to chat.");
-      return;
-    }
     const userMsg = {
       id: uid(),
       role: "user",
@@ -71,10 +67,6 @@ export default function useChat() {
   const sendSuggestionClick = useCallback(async (suggestion) => {
     const state = useSessionStore.getState();
     const { settings, transcriptChunks } = state;
-    if (!settings.groqApiKey) {
-      state.setError("Paste your Groq API key in Settings to get details.");
-      return;
-    }
     const userMsg = {
       id: uid(),
       role: "user",

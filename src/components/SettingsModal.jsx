@@ -59,13 +59,13 @@ export default function SettingsModal({ open, onClose }) {
           {tab === "general" && (
             <>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Groq API Key</label>
+                <label className="block text-sm font-medium text-gray-700">Groq API Key (optional)</label>
                 <div className="mt-1 flex gap-2">
                   <input
                     type={showKey ? "text" : "password"}
                     value={draft.groqApiKey}
                     onChange={(e) => set("groqApiKey", e.target.value)}
-                    placeholder="gsk_..."
+                    placeholder="Leave empty to use the demo server key"
                     className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm font-mono focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   />
                   <button
@@ -77,7 +77,9 @@ export default function SettingsModal({ open, onClose }) {
                   </button>
                 </div>
                 <p className="mt-1 text-xs text-gray-500">
-                  Get a key from <a href="https://console.groq.com" target="_blank" rel="noreferrer" className="text-blue-600 underline">console.groq.com</a>. Stored only in your browser's localStorage.
+                  Leave empty to use the demo&apos;s built-in server key. Or paste your own from{" "}
+                  <a href="https://console.groq.com" target="_blank" rel="noreferrer" className="text-blue-600 underline">console.groq.com</a>{" "}
+                  — when set, requests go directly from your browser to Groq.
                 </p>
               </div>
 

@@ -10,10 +10,6 @@ export default function useTranscription() {
   const ingestBlob = useCallback(async (blob) => {
     const state = useSessionStore.getState();
     const { settings, transcriptChunks } = state;
-    if (!settings.groqApiKey) {
-      state.setError("Paste your Groq API key in Settings to transcribe audio.");
-      return null;
-    }
     if (!blob || blob.size < 1000) {
       // tiny blob, likely silence — skip
       return null;

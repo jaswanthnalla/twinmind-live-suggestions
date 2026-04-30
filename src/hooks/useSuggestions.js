@@ -13,10 +13,6 @@ export default function useSuggestions() {
     const state = useSessionStore.getState();
     const { settings, transcriptChunks } = state;
 
-    if (!settings.groqApiKey) {
-      state.setError("Paste your Groq API key in Settings to get suggestions.");
-      return;
-    }
     if (transcriptChunks.length === 0) {
       state.setError("Record some audio first — no transcript yet.");
       return;
